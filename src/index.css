@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC",
+    "STSong", "Noto Serif SC", Georgia, serif;
+}
+
+:root {
+  --ink: #1d1d1f;
+  --ink-secondary: #5f6368;
+  --ink-tertiary: #6b7280;
+  --surface-canvas: #f5f5f7;
+  --surface-panel: #fbfbfd;
+  --surface-raised: #ffffff;
+  --border-subtle: #e5e5ea;
+  --border-strong: #d6d6dc;
+  --accent: #1d1d1f;
+  --accent-hover: #3a3a3c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface-canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(29 29 31 / 0.12);
+}
+
+a:focus-visible {
+  outline: 2px solid rgb(29 29 31 / 0.45);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* React Flow 视觉微调 */
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px -14px rgb(15 23 42 / 0.3);
+}
+
+.react-flow__controls-button {
+  width: 30px;
+  height: 30px;
+  border-bottom: 1px solid #f0f0f3;
+  background: #ffffff;
+  color: var(--ink-secondary);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--surface-canvas);
+  color: var(--ink);
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+.react-flow__minimap {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px -14px rgb(15 23 42 / 0.3);
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgb(29 29 31 / 0.2);
+}
+
+/* 扩大连接点的可点击范围，视觉尺寸保持不变 */
+.react-flow__handle::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 9999px;
+}
+
+.react-flow__edge-path {
+  transition: stroke 150ms ease;
+}
+
+/* 轻量动效 */
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.overlay-in {
+  animation: overlay-in 160ms ease-out;
+}
+
+.panel-in {
+  animation: panel-in 200ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.menu-in {
+  animation: menu-in 140ms ease-out;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: #d6d6dc;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b8c0;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
