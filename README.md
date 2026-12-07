@@ -37,7 +37,7 @@ npm run preview
 
 ## 部署
 
-仓库已配置 GitHub Actions 自动部署（`.github/workflows/deploy.yml`）。推送 `main` 分支后，在 GitHub 仓库的 **Settings → Pages** 中将 Source 设为 **GitHub Actions**，即可通过 `https://<用户名>.github.io/NovelLink/` 访问。
+执行 `npm run build` 生成 `dist/`，将产物部署到任意静态站点托管即可（如 GitHub Pages、Vercel、Netlify）。
 
 ## 快捷键
 
