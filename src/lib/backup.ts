@@ -110,6 +110,12 @@ export async function importBackup(file: File): Promise<string> {
     firstChapter: String(character.firstChapter ?? ''),
     identity: String(character.identity ?? ''),
     avatar: typeof character.avatar === 'string' ? character.avatar : undefined,
+    nodeWidth:
+      typeof character.nodeWidth === 'number' && Number.isFinite(character.nodeWidth)
+        ? character.nodeWidth
+        : undefined,
+    borderColor:
+      typeof character.borderColor === 'string' ? character.borderColor : undefined,
     x: Number.isFinite(character.x) ? character.x : 0,
     y: Number.isFinite(character.y) ? character.y : 0,
     tagIds: Array.isArray(character.tagIds)

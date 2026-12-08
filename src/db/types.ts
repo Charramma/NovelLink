@@ -13,6 +13,8 @@ export type Character = {
   firstChapter: string;
   identity: string;
   avatar?: string;
+  nodeWidth?: number;
+  borderColor?: string;
   x: number;
   y: number;
   tagIds: string[];

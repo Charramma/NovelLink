@@ -63,3 +63,14 @@ export const RELATION_COLORS = [
   '#8b5cf6',
   '#ec4899',
 ];
+
+export const CHARACTER_BORDER_COLORS = [
+  '#ef4444',
+  '#f59e0b',
+  '#10b981',
+  '#0ea5e9',
+  '#4f46e5',
+  '#ec4899',
+  '#8b5cf6',
+  '#64748b',
+];

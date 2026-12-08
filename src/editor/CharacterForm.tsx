@@ -6,7 +6,7 @@ import { useEditorStore } from '../store/editor';
 import { Button } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { fileToAvatar } from '../lib/image';
-import { avatarColorClass, initialOf } from '../lib/format';
+import { avatarColorClass, CHARACTER_BORDER_COLORS, initialOf } from '../lib/format';
 
 type CharacterFormProps = {
   character: Character;
@@ -198,6 +198,43 @@ export function CharacterForm({ character, tags, onManageTags }: CharacterFormPr
             })}
           </div>
         )}
+      </div>
+
+      <div>
+        <span className={labelClassName}>节点描边</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => updateCharacter(character.id, { borderColor: undefined })}
+            className={clsx(
+              'inline-flex h-6 items-center rounded-full border px-2 text-[12px] transition-colors',
+              character.borderColor
+                ? 'border-[#d6d6dc] text-[#6b7280] hover:border-[#b8b8c0] hover:text-[#1d1d1f]'
+                : 'border-[#1d1d1f] text-[#1d1d1f]',
+            )}
+          >
+            无
+          </button>
+          {CHARACTER_BORDER_COLORS.map((color) => (
+            <button
+              key={color}
+              type="button"
+              aria-label={`节点描边颜色 ${color}`}
+              onClick={() =>
+                updateCharacter(character.id, {
+                  borderColor: character.borderColor === color ? undefined : color,
+                })
+              }
+              className={clsx(
+                'h-6 w-6 rounded-full border-2 transition-transform',
+                character.borderColor === color
+                  ? 'scale-110 border-[#8a8f98]'
+                  : 'border-transparent hover:scale-105',
+              )}
+              style={{ backgroundColor: color }}
+            />
+          ))}
+        </div>
       </div>
 
       <div>

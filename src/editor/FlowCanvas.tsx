@@ -18,8 +18,8 @@ import type { Character, HandleSide, Tag } from '../db/types';
 import { useEditorStore } from '../store/editor';
 import {
   CHARACTER_NODE_HEIGHT,
-  CHARACTER_NODE_WIDTH,
   CharacterNode,
+  resolveCharacterNodeWidth,
   type CharacterFlowNode,
   type CharacterNodeData,
 } from './CharacterNode';
@@ -94,7 +94,7 @@ export function FlowCanvas() {
       id: character.id,
       type: 'character',
       position: { x: character.x, y: character.y },
-      width: CHARACTER_NODE_WIDTH,
+      width: resolveCharacterNodeWidth(character),
       height: CHARACTER_NODE_HEIGHT,
       data: {
         character,
