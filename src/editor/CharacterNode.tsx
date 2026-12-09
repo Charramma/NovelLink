@@ -135,21 +135,21 @@ export const CharacterNode = memo(function CharacterNode({
               {character.name || '未命名'}
             </div>
             {tags.length > 0 ? (
-              <div className="mt-1.5 flex flex-wrap gap-1">
+              <div className="mt-1.5 flex max-h-[22px] flex-nowrap gap-1 overflow-hidden">
                 {tags.slice(0, 2).map((tag) => (
                   <span
                     key={tag.id}
-                    className="inline-flex max-w-[92px] items-center gap-1 rounded-full bg-[#f5f5f7] px-1.5 py-[1px] text-[12px] leading-4 text-[#5f6368]"
+                    className="inline-flex min-w-0 max-w-full items-center gap-1 rounded-full bg-[#f5f5f7] px-1.5 py-[1px] text-[12px] leading-4 text-[#5f6368]"
                   >
                     <span
                       className="h-1.5 w-1.5 shrink-0 rounded-full"
                       style={{ backgroundColor: tag.color }}
                     />
-                    <span className="truncate">{tag.name}</span>
+                    <span className="min-w-0 truncate">{tag.name}</span>
                   </span>
                 ))}
                 {tags.length > 2 ? (
-                  <span className="text-[12px] leading-4 text-[#6b7280]">
+                  <span className="shrink-0 text-[12px] leading-4 text-[#6b7280]">
                     +{tags.length - 2}
                   </span>
                 ) : null}
